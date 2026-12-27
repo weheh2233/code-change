@@ -18,7 +18,21 @@ Or copy [SKILL.md](SKILL.md) into a `code-change/` folder in your agent's skills
 
 Try it on your next change:
 
-> Use code-change to add `netPaid` to the order details API. Show me the diff, what you tested, and what you couldn't verify.
+> Use code-change to add `netPaid` to the order details API.
+
+## What happens next
+
+**You see the plan before the first edit.** The agent reads the relevant code, then stops for your approval with five points: the plan, files, risks, rollback, and verification. Even a small fix gets a short plan.
+
+In a long conversation, the agent keeps track of the relevant modules, completed work, behavior to preserve, and this round's objective. After an interruption it checks those facts against the code. A material change to scope, files, or risk needs fresh approval.
+
+| Priority | What it means |
+| --- | --- |
+| P0 · Must | Read first, wait for approval, stay in scope, and verify the diff. |
+| P1 · Default | Reuse existing logic, follow local conventions, and validate at the right boundary. |
+| P2 · Justify | Explain the concrete need for a retry, fallback, catch, extra check, or new abstraction. |
+
+The final reply includes five checkboxes covering scope and readability, unintended behavior, the purpose of new code, commands and results, and verification gaps. Anything unverified stays unchecked.
 
 ## One field, two sources of truth
 
